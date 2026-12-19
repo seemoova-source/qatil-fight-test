@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قاتل الخلود — اختبار مشهد مهارة ٥ ثوانٍ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0a08; --panel:#141110; --line:#2a2420; --ink:#f2ece2; --dim:#a89e92;
+    --gold:#d8a24a; --gold-soft:#f0c987; --red:#c0492f;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:radial-gradient(1200px 600px at 50% -10%, #1b1512 0%, var(--bg) 60%);
+    color:var(--ink); font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.85; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1000px; margin:0 auto; padding:48px 22px 96px}
+  header{text-align:center; margin-bottom:34px}
+  .kicker{color:var(--gold); letter-spacing:.22em; font-size:12px; font-weight:700; text-transform:uppercase}
+  h1{font-size:clamp(28px,4.4vw,46px); margin:12px 0 6px; font-weight:900; letter-spacing:-.5px}
+  h1 span{color:var(--gold-soft)}
+  .sub{color:var(--dim); font-size:16px; margin:0}
+  .meta{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:18px}
+  .chip{border:1px solid var(--line); background:#12100e; color:var(--dim); font-size:13px; padding:6px 12px; border-radius:999px}
+  .chip b{color:var(--ink); font-weight:700}
+  .player{
+    position:relative; border:1px solid var(--line); border-radius:16px; overflow:hidden;
+    background:#000; box-shadow:0 30px 80px -30px rgba(216,162,74,.35), 0 0 0 1px rgba(0,0,0,.6);
+  }
+  video{display:block; width:100%; height:auto; background:#000}
+  .note{
+    margin:18px 0 0; border:1px solid #3a2c1a; background:linear-gradient(180deg,#1a1410,#131110);
+    border-radius:14px; padding:16px 18px; color:#e8dcc9; font-size:15px;
+  }
+  .note b{color:var(--gold-soft)}
+  h2{font-size:clamp(20px,2.6vw,26px); margin:52px 0 8px; font-weight:800}
+  h2 .num{color:var(--gold); font-size:14px; display:block; letter-spacing:.2em; font-weight:700; margin-bottom:6px}
+  .lead{color:var(--dim); margin:0 0 18px; font-size:15px}
+  ol.points{counter-reset:p; list-style:none; padding:0; margin:0; display:grid; gap:12px}
+  ol.points li{
+    counter-increment:p; position:relative; padding:16px 64px 16px 18px;
+    background:var(--panel); border:1px solid var(--line); border-radius:12px;
+  }
+  ol.points li::before{
+    content:counter(p); position:absolute; right:16px; top:14px;
+    width:34px; height:34px; border-radius:9px; display:grid; place-items:center;
+    background:#1d1712; border:1px solid #3a2c1a; color:var(--gold); font-weight:900; font-size:15px;
+  }
+  ol.points b{color:#fff}
+  ol.points .why{display:block; color:var(--dim); font-size:14px; margin-top:4px}
+  table{width:100%; border-collapse:collapse; margin-top:14px; font-size:14.5px}
+  th,td{text-align:right; padding:11px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{color:var(--gold); font-weight:700; font-size:13px; letter-spacing:.04em}
+  td:first-child{color:#fff; font-weight:700; white-space:nowrap}
+  .yes{color:#7ec08a} .no{color:#d2705c} .mid{color:#e0b25f}
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 18px 6px}
+  .card h3{margin:0 0 10px; font-size:16px}
+  .card ul{margin:0; padding-inline-start:18px; color:var(--dim); font-size:14.5px}
+  .card li{margin-bottom:8px}
+  .timeline{margin-top:14px; border-inline-start:2px solid #3a2c1a; padding-inline-start:18px}
+  .beat{position:relative; padding:8px 0 8px}
+  .beat::before{content:""; position:absolute; right:-25px; top:16px; width:10px; height:10px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 3px #1a1410}
+  .beat .t{color:var(--gold-soft); font-weight:700; font-variant-numeric:tabular-nums; margin-inline-end:8px}
+  .beat .d{color:var(--dim); font-size:14.5px}
+  footer{margin-top:60px; padding-top:20px; border-top:1px solid var(--line); color:#7d746a; font-size:13px; text-align:center}
+  a{color:var(--gold-soft)}
+  @media(max-width:720px){ .split{grid-template-columns:1fr} ol.points li{padding:14px 58px 14px 14px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">قاتل الخلود · اختبار تقني</div>
+    <h1>مشهد مهارة <span>«التوقّف»</span> — ٥ ثوانٍ</h1>
+    <p class="sub">نسخة تجريبية مجانية بالكامل، اتعملت عشان نحكم: الشكل ده ينفع أساس للعبة؟</p>
+    <div class="meta">
+      <span class="chip"><b>٥.٠٤</b> ثانية</span>
+      <span class="chip"><b>١٩٢٠×١٠٨٠</b> بعد التكبير</span>
+      <span class="chip">المولّد: <b>PixVerse V6</b> (مجاني)</span>
+      <span class="chip">صوت ومونتاج: <b>عندنا</b></span>
+    </div>
+  </header>
+
+  <div class="player">
+    <video controls playsinline poster="poster.jpg" preload="metadata">
+      <source src="clip.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <p class="note">
+    <b>بصراحة الأول:</b> ده ٥ ثواني، اتولّدت على ٣٦٠p (أقل دقة متاحة مجانًا) وبعدين كبّرتها وحطيت عليها
+    تلوين وحبيبات فيلم وصوت مصمّم. مفيش خصم في الكادر، ومفيش تحكم في تفاصيل الحركة — المولّد هو اللي قرر.
+    اللي بنختبره هنا: هل اللغة البصرية (كادر + إيقاع + أثر + صوت) توصل لإحساس الريفيرنس اللي بعته؟
+  </p>
+
+  <h2><span class="num">٠١</span>ليه الفيديو المرجعي بيبان احترافي؟</h2>
+  <p class="lead">اتحلل إطار بإطار (٥٤ ثانية، ١٢٧٦×٧١٨، ٣٠fps، صوت AAC ستيريو) — دي الأسباب العشرة:</p>
+  <ol class="points">
+    <li><b>قراءة فورية للشخصيتين.</b><span class="why">أحمر دموي ضد أزرق وأسود، وقوامات متضادة (جسم ضخم عريان ضد معطف طويل وقبعة). تعرف مين بيضرب مين حتى في صورة صغيرة.</span></li>
+    <li><b>كادر عريض سينمائي وأفق منخفض.</b><span class="why">نسبة ~٢.٣٥:١ وسماء فاضية كبيرة: بتحس بحجم المكان قبل أي حركة.</span></li>
+    <li><b>السلاح كخط توجيه.</b><span class="why">السيف الطويل جدًا بيمتد أفقياً عبر الكادر وبيوصل الشخصيتين — العين ماشية على الخط، مش بتدور.</span></li>
+    <li><b>طبقات عمق وبارالاكس.</b><span class="why">غبار وكروت وشرر في المقدمة، الشخصيات في الوسط، القلعة والأطلال في الخلف — كل حركة كاميرا بتكشف عمق.</span></li>
+    <li><b>لقطات إدخال قصيرة جدًا.</b><span class="why">كلوز أب على السيف، كارت بيتقلب، عين — لقطة بتقل عن نص ثانية، وبتخلي الإيقاع حاد.</span></li>
+    <li><b>فريمات تأثير (Impact Frames).</b><span class="why">فريم أو اتنين أبيض وأسود بحبر متطاير عند لحظة الضربة، بعده فلاش أبيض. ده توقيع الأنمي الياباني وبيفرق جدًا في الإحساس بالوزن.</span></li>
+    <li><b>خطوط سرعة وسبيد رامب.</b><span class="why">الحركة السريعة بتتحول لخطوط وسُمَر، والزمن بيبطأ لحظة الاصطدام — العين بتلحق الحركة.</span></li>
+    <li><b>كاميرا عدوانية.</b><span class="why">بان سريع، زووم مفاجئ، لفة حول الشخصية وقت تجميع الطاقة، وكادر منخفض جدًا وقت الهبوط.</span></li>
+    <li><b>سكريبت لون واحد + لون قوة.</b><span class="why">الصحراء كلها أوكر وبرتقالي، وكل قوة ليها لون واحد مشبع: دهبي للنار، بنفسجي للسحر. تعرف نوع الضربة من لونها.</span></li>
+    <li><b>الصوت هو اللي بيعمل الوقعة.</b><span class="why">رومبل مستمر، هوشة عند كل ضربة، بوم منخفض، وسكوت قصير قبل الكشف الأخير (المرجع فيه ٢.٤ ثانية صمت شبه كامل في الآخر) — الصمت بيدي الضربة الأخيرة وزن.</span></li>
+  </ol>
+
+  <h2><span class="num">٠٢</span>خطة المشهد ٢٠ ثانية</h2>
+  <p class="lead">مشهد من رواية «قاتل الخلود»، مهارة «التوقّف»: الخصم بيجري، الزمن بيتجمد، ضربة واحدة، والجسم بيتفتت رماد. تسع لقطات في ٢٠ ثانية:</p>
+  <div class="timeline">
+    <div class="beat"><span class="t">٠٠.٠ – ٠٢.٥</span><span class="d">واسعة: الزاحف بيجري والغبار وراه، الهيرو واقف في النص، الشمس وراه.</span></div>
+    <div class="beat"><span class="t">٠٢.٥ – ٠٤.٠</span><span class="d">كلوز أب منخفض: عين الهيرو، والسيف بيلقط ضوء.</span></div>
+    <div class="beat"><span class="t">٠٤.٠ – ٠٧.٠</span><span class="d">المهارة: كل حاجة بتتجمد في الهوا — غبار وطوب وشرر، واللون بيخف ورنة عالية.</span></div>
+    <div class="beat"><span class="t">٠٧.٠ – ٠٩.٠</span><span class="d">لفة كاميرا حول الهيرو وهو بيمشي بين الحاجات المتجمدة.</span></div>
+    <div class="beat"><span class="t">٠٩.٠ – ١٠.٥</span><span class="d">إنسترت: خطوة على الأرض المتشققة، السيف بيتسحب.</span></div>
+    <div class="beat"><span class="t">١٠.٥ – ١٢.٠</span><span class="d">الضربة: سبيد رامب + خطوط سرعة + قوس ذهبي.</span></div>
+    <div class="beat"><span class="t">١٢.٠ – ١٢.٢</span><span class="d">فريمات تأثير أبيض وأسود + فلاش.</span></div>
+    <div class="beat"><span class="t">١٢.٢ – ١٦.٠</span><span class="d">الزمن بيرجع: الجسم بيتفتت رماد، والحطام بيقع، والصوت بيرجع معاه.</span></div>
+    <div class="beat"><span class="t">١٦.٠ – ٢٠.٠</span><span class="d">لقطة هادية: الهيرو بيوطّي السيف، غبار بيهدى، عنوان.</span></div>
+  </div>
+
+  <h2><span class="num">٠٣</span>الطرق المجانية المتاحة فعليًا عندنا</h2>
+  <table>
+    <tr><th>الأداة</th><th>المتاح مجانًا</th><th>الجودة</th><th>القيود</th></tr>
+    <tr><td>PixVerse</td><td>كريدت يومي مجاني (٦٠/يوم، استخدمنا ٢٥ النهاردة)</td><td class="yes">أنمي حقيقي بحركة كاميرا وقطع</td><td>٥ ثواني للقطعة، ٣٦٠–٥٤٠p، بدون تحكم في التفاصيل</td></tr>
+    <tr><td>Google Flow (Veo)</td><td>وحدات شهرية مجانية</td><td class="yes">أعلى جودة</td><td class="no">الرصيد خلص ١٣ ديسمبر — مش متاح دلوقتي</td></tr>
+    <tr><td>Kling / Hailuo</td><td>كريدت يومي بحساب جديد</td><td class="mid">عالي</td><td>محتاج تسجيل حساب جديد</td></tr>
+    <tr><td>إطار بإطار بالكود + مونتاج</td><td>مجاني تمامًا (شغل عندنا)</td><td class="no">مش أنيميشن شخصيات</td><td>ينفع للمؤثرات والفريمات والعناوين بس</td></tr>
+  </table>
+
+  <h2><span class="num">٠٤</span>اللي ممكن نوصله مجانًا واللي مستحيل</h2>
+  <div class="split">
+    <div class="card">
+      <h3 class="yes">ممكن مجانًا</h3>
+      <ul>
+        <li>٥ ثواني في المرة، جودة ٣٦٠–٥٤٠p، بعد كذا محاولة تطلع لقطة قوية.</li>
+        <li>لغة بصرية كاملة: كادر واسع، كلوز أب، إنسترت، بان، إيقاع قطع، فريمات تأثير، فلاش.</li>
+        <li>صوت مصمّم عندنا: رومبل، هوشة، بوم، رنة، وسكوت قبل الضربة.</li>
+        <li>ثبات الشخصية بين اللقطات لو بدأنا كل لقطة من صورة أولى (image-to-video).</li>
+        <li>مشهد ٢٠ ثانية = ٤–٥ لقطات متولدة + مونتاج وصوت عندنا.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 class="no">مستحيل مجانًا</h3>
+      <ul>
+        <li>٢٠ ثانية متصلة في توليد واحد بنفس جودة الريفيرنس.</li>
+        <li>ثبات شخصية ١٠٠٪ بين لقطات مختلفة من غير صورة مرجعية لكل لقطة.</li>
+        <li>تحكم دقيق في الحركة (مين بيضرب فين وإمتى) — المولّد بيقرر لوحده.</li>
+        <li>١٠٨٠p نضيف من غير تكبير.</li>
+        <li>موسيقى مؤلفة أو تعليق صوتي — دول شغل منفصل (عندنا أصوات الراوي، بس الموسيقى مش مجانية).</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    اختبار تقني داخلي · اتولّد بـ PixVerse V6 (مجاني) + مونتاج وصوت مصمّم · كل الحقوق لصاحب الرواية
+  </footer>
+</div>
+</body>
+</html>
